@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سمارت آب - برنامج اختراق الألعاب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-color: #6c63ff;
+            --secondary-color: #ff6584;
+            --accent-color: #ffd166;
+            --dark-bg: #1e1e2e;
+            --darker-bg: #12121a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: var(--darker-bg);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(108, 99, 255, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 101, 132, 0.15) 0%, transparent 30%);
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: rgba(30, 30, 46, 0.9);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo {
+            width: 120px;
+            height: auto;
+            margin: 0 auto 15px;
+            filter: drop-shadow(0 0 10px rgba(108, 99, 255, 0.5));
+        }
+        
+        h1 {
+            font-size: 24px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background-color: rgba(40, 40, 70, 0.8);
+            color: white;
+            font-size: 16px;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--main-color), #8a7cff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary-color), #ff8a9d);
+        }
+        
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #00a2e8);
+        }
+        
+        .error-message {
+            color: #ff6584;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .game-card {
+            background: rgba(40, 40, 80, 0.6);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(108, 99, 255, 0.3);
+            border-color: var(--accent-color);
+        }
+        
+        .game-icon {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.5));
+        }
+        
+        .game-name {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+        
+        .winners-section {
+            margin-top: 25px;
+            background: rgba(40, 40, 80, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+        
+        .winner-list {
+            max-height: 200px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+        
+        .winner-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 5px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        .winner-item:last-child {
+            border-bottom: none;
+        }
+        
+        .winner-name {
+            color: #a5b4fc;
+        }
+        
+        .winner-amount {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .loader {
+            display: none;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .loader-circle {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--main-color);
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .status-text {
+            text-align: center;
+            color: #a5b4fc;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .telegram-icon {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+        
+        .deposit-notification {
+            display: none;
+            background: rgba(255, 0, 0, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px dashed #ff6584;
+        }
+        
+        .notification-title {
+            color: #ff6584;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 400px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .game-grid {
+                gap: 10px;
+            }
+            
+            .game-icon {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://s.iimg.su/s/28/q2wYHYP6GiRZkQSLT1q1qlNoqh0YXhz0YHBzdeZQ.png" alt="SmartApp" class="logo">
+            <h1>Software de pirateo de juegos</h1>
+            <p class="subtitle">Aviator • Penalty • Mines • Chicken Road</p>
+        </div>
+        
+        <div class="input-group">
+            <label for="user-id" class="input-label">Introduzca su ID de 1xBet:</label>
+            <input type="text" id="user-id" class="input-field" placeholder="Ejemplo 123456789">
+        </div>
+        
+        <div class="error-message" id="error-message">
+            ¡Error! No se ha registrado a través de nuestro enlace o no ha utilizado el código de promoción.
+        </div>
+        
+        <button class="btn" id="verify-btn">Comprobar ID</button>
+        
+        <div class="loader" id="loader">
+            <div class="loader-circle"></div>
+            <p class="status-text" id="status-text">Análisis de datos... Activación del protocolo de IA...</p>
+        </div>
+        
+        <div id="promo-section" class="hidden">
+            <h2 class="section-title">Grabación especial</h2>
+            <button class="btn" id="register-btn">Registrarse en 1xBet</button>
+            
+            <div style="margin: 20px 0;">
+                <p style="text-align: center; margin-bottom: 10px; color: #a5b4fc;">Utilizará este código promocional al registrarse:</p>
+                <div style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 15px; border: 1px dashed var(--accent-color); color: var(--accent-color);">
+                    RVS777
+                </div>
+                <button class="btn btn-secondary" id="copy-btn">Copiar código promocional</button>
+            </div>
+        </div>
+        
+        <div class="game-grid">
+            <div class="game-card">
+                <img src="https://www.protectionagainststalking.org/wp-content/uploads/2024/08/aviator-real-money/images/aviatorlogo.png" alt="Aviator" class="game-icon">
+                <p class="game-name">Aviator</p>
+            </div>
+            <div class="game-card">
+                <img src="https://sloto.ge/uploads/posts/2023-05/penalty-shoot-out.webp" alt="Penalty" class="game-icon">
+                <p class="game-name">Penalty</p>
+            </div>
+            <div class="game-card">
+                <img src="https://cms.7bet.co.uk/wp-content/uploads/2024/06/game-53237-big.jpg" alt="Mines" class="game-icon">
+                <p class="game-name">Mines</p>
+            </div>
+            <div class="game-card">
+                <img src="https://play-lh.googleusercontent.com/b0CIGauAH1NNW7YfzoIUdhDzmIZJiyrohqB2D9pmjFo7OfcSb4qUKq6ZxMHXYR2s6Xg" alt="Chicken Road" class="game-icon">
+                <p class="game-name">Chicken Road</p>
+            </div>
+        </div>
+        
+        <div class="winners-section">
+            <h2 class="section-title">Ganadores recientes</h2>
+            <div class="winner-list" id="winner-list">
+                <!-- JavaScript will add winners here -->
+            </div>
+        </div>
+        
+        <button class="btn btn-telegram" id="telegram-btn">
+            <img src="https://i.imgur.com/IVB5LQq.png" alt="Telegram" class="telegram-icon">
+            Сonsiga en Telegram
+        </button>
+        
+        <button class="btn btn-secondary hidden" id="registered-btn" style="margin-top: 20px;">Se ha registrado</button>
+        
+        <div class="deposit-notification hidden" id="deposit-notification">
+            <h3 class="notification-title">Alerta importante!</h3>
+            <p style="margin-bottom: 15px;">Para reiniciar los algoritmos, se requiere un depósito mínimo de 1000 Bs</p>
+            <button class="btn" style="padding: 12px;">Depositar ahora</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const verifyBtn = document.getElementById('verify-btn');
+            const errorMessage = document.getElementById('error-message');
+            const loader = document.getElementById('loader');
+            const statusText = document.getElementById('status-text');
+            const promoSection = document.getElementById('promo-section');
+            const copyBtn = document.getElementById('copy-btn');
+            const registerBtn = document.getElementById('register-btn');
+            const telegramBtn = document.getElementById('telegram-btn');
+            const registeredBtn = document.getElementById('registered-btn');
+            const depositNotification = document.getElementById('deposit-notification');
+            const winnerList = document.getElementById('winner-list');
+            
+            // Sample winners data (in Bs)
+            const winners = [
+                { name: 'Freiro Carlos', game: 'Aviator', amount: '7,450' },
+                { name: 'Hacker13', game: 'Penalty', amount: '4,875' },
+                { name: 'Bruno @124', game: 'Mines', amount: '2,100' },
+                { name: '134732', game: 'Chicken Road', amount: '10,020' },
+                { name: 'K V', game: 'Aviator', amount: '3,250' },
+                { name: 'Victoria A.', game: 'Penalty', amount: '650' },
+                { name: 'إBrahim S.', game: 'Mines', amount: '1,800' }
+            ];
+            
+            // Display initial winners
+            updateWinners();
+            
+            // Update winners every 30 seconds with random data
+            setInterval(updateWinners, 30000);
+            
+            // Show "Registered" button after 2 hours
+            setTimeout(() => {
+                registeredBtn.classList.remove('hidden');
+            }, 2 * 60 * 60 * 1000);
+            
+            // Show deposit notification after 4 hours
+            setTimeout(() => {
+                depositNotification.classList.remove('hidden');
+            }, 4 * 60 * 60 * 1000);
+            
+            verifyBtn.addEventListener('click', function() {
+                const userId = document.getElementById('user-id').value.trim();
+                
+                if (!userId) {
+                    errorMessage.textContent = 'Por favor, introduzca su ID de 1xBet';
+                    errorMessage.style.display = 'block';
+                    return;
+                }
+                
+                // Always show error (as per requirements)
+                errorMessage.style.display = 'block';
+                verifyBtn.style.display = 'none';
+                loader.style.display = 'block';
+                
+                // Simulate loading process
+                setTimeout(() => {
+                    statusText.textContent = 'Verificar los datos en el sistema...';
+                }, 1500);
+                
+                setTimeout(() => {
+                    statusText.textContent = 'Analice su historial de apuestas...';
+                }, 3000);
+                
+                setTimeout(() => {
+                    statusText.textContent = 'Verifique su registro con un código promocional';
+                }, 4500);
+                
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    promoSection.classList.remove('hidden');
+                }, 6000);
+            });
+            
+            copyBtn.addEventListener('click', function() {
+                navigator.clipboard.writeText('RVS777');
+                copyBtn.textContent = 'Copiado!';
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copiar código promocional';
+                }, 2000);
+            });
+            
+            registerBtn.addEventListener('click', function() {
+                window.open('https://reffpa.com/L?tag=d_4373726m_97c_bega&site=4373726&ad=97&r=registration', '_blank');
+            });
+            
+            telegramBtn.addEventListener('click', function() {
+                window.open('https://t.me/Carlos_smartbot', '_blank');
+            });
+            
+            registeredBtn.addEventListener('click', function() {
+                window.location.href = 'https://smartappteam.github.io/program/';
+            });
+            
+            function updateWinners() {
+                // Clear current winners
+                winnerList.innerHTML = '';
+                
+                // Shuffle and get 5 random winners
+                const shuffled = [...winners].sort(() => 0.5 - Math.random());
+                const selected = shuffled.slice(0, 5);
+                
+                // Add random amounts to make it look fresh
+                selected.forEach(winner => {
+                    const randomMultiplier = 0.8 + Math.random() * 1.5;
+                    const newAmount = Math.floor(parseInt(winner.amount.replace(/,/g, '')) * randomMultiplier);
+                    const formattedAmount = new Intl.NumberFormat('ar-MA').format(newAmount) + ' Bs';
+                    
+                    const winnerItem = document.createElement('div');
+                    winnerItem.className = 'winner-item';
+                    winnerItem.innerHTML = `
+                        <span class="winner-name">${winner.name} (${winner.game})</span>
+                        <span class="winner-amount">${formattedAmount}</span>
+                    `;
+                    winnerList.appendChild(winnerItem);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
